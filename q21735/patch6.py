@@ -60,12 +60,14 @@ def apply(draft: str) -> str:
         raise RuntimeError("child20_no_large hsep change did not match")
     draft = draft.replace(old, new)
 
-    final_marker = "open CycleMinima in\ntheorem syracuse_rotated_baseline_nondivisibility_exactly_20_minima_core"
-    if draft.count(final_marker) != 1:
-        raise RuntimeError("final theorem marker did not match")
-    draft = draft.replace(
-        final_marker,
-        r'''open CycleMinima in
+    old_header_start = (
+        "open CycleMinima in\n"
+        "theorem syracuse_rotated_baseline_nondivisibility_exactly_20_minima_core\n"
+    )
+    body_marker = "  intro hdiv\n"
+    i = draft.index(old_header_start)
+    j = draft.index(body_marker, i)
+    aux_header = r'''open CycleMinima in
 theorem syracuse_rotated_baseline_nondivisibility_exactly_20_minima_core_aux
     (w : List ℕ)
     (hpositive : ∀ a ∈ w, 0 < a) (hlength : 6291 ≤ w.length)
@@ -82,11 +84,10 @@ theorem syracuse_rotated_baseline_nondivisibility_exactly_20_minima_core_aux
     (hsep : ∀ u v : ℕ, 0 < u → 0 < v →
       (1 : ℝ) / (child20Pow100 * (v : ℝ) ^ 75) <
         |(u : ℝ) * Real.log 2 - (v : ℝ) * Real.log 3|) :
-    ¬(2 ^ w.sum - 3 ^ w.length) ∣ syracuseAffineConstant w := by'''
-    )
+    ¬(2 ^ w.sum - 3 ^ w.length) ∣ syracuseAffineConstant w := by
+'''
+    draft = draft[:i] + aux_header + draft[j:]
 
-    # The replacement above leaves the old theorem body immediately after `:= by`.
-    # Rename the original final theorem body terminator into a wrapper appended after it.
     wrapper = r'''
 
 open CycleMinima in
@@ -113,5 +114,4 @@ theorem syracuse_rotated_baseline_nondivisibility_exactly_20_minima_core
   intro u v hu hv
   simpa only [child20Pow100] using hsep u v hu hv
 '''
-    draft = draft.rstrip() + wrapper
-    return draft
+    return draft.rstrip() + wrapper
