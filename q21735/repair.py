@@ -21,7 +21,7 @@ BASE_URL = (
 DRAFT_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ce50fd1e/comms/outbox/refs/t20/T20-append-draft.lean"
-    "?token=ACAMU3HU6KYGPFK53IUO3A3LCNQM7AA"
+    "?token=ACAMU3FGOPHYQSL4CXBXHYLLCNQ2VAA"
 )
 
 
