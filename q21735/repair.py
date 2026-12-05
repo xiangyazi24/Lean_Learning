@@ -6,10 +6,12 @@ from urllib.request import urlopen
 BASE_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ec5d6e09/comms/outbox/refs/MCYCLE-Child19-checked.lean"
+    "?token=ACAMU3FIQ6ZM5K5EHOUNXBLLCNLE5AA"
 )
 DRAFT_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ce50fd1e/comms/outbox/refs/t20/T20-append-draft.lean"
+    "?token=ACAMU3AU4QNQ2DMNND4AVGDLCNLJFAA"
 )
 
 
@@ -35,4 +37,3 @@ root = Path(__file__).resolve().parent
 print(f"base lines: {len(base.splitlines())}")
 print(f"draft lines: {len(draft.splitlines())}")
 print(f"combined lines: {len((base.rstrip() + chr(10) + chr(10) + draft).splitlines())}")
-# Public-runner baseline trigger.
