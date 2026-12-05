@@ -11,12 +11,12 @@ from patch4 import apply as apply4
 BASE_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ec5d6e09/comms/outbox/refs/MCYCLE-Child19-checked.lean"
-    "?token=ACAMU3GJIFNBZMQEVKF7RMLLCNNPNAA"
+    "?token=ACAMU3CTJGV5P4OCVHV6OCTLCNOCFAA"
 )
 DRAFT_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ce50fd1e/comms/outbox/refs/t20/T20-append-draft.lean"
-    "?token=ACAMU3CAQSHK5ZXKFJI7FVTLCNNP7AA"
+    "?token=ACAMU3BHZD2QDZRZVXYAGLLLCNOCXAA"
 )
 
 
