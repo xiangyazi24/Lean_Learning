@@ -35,3 +35,4 @@ root = Path(__file__).resolve().parent
 print(f"base lines: {len(base.splitlines())}")
 print(f"draft lines: {len(draft.splitlines())}")
 print(f"combined lines: {len((base.rstrip() + chr(10) + chr(10) + draft).splitlines())}")
+# Public-runner baseline trigger.
