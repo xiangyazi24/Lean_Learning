@@ -25,21 +25,23 @@ jobs:
           ref: q21735-ci
       - name: Build pinned combined source
         run: python3 q21735/repair.py
-      - name: Set up Lean and Mathlib
-        uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: q21735
-          auto-config: true
-          build: false
-          test: false
-          lint: false
-          use-mathlib-cache: true
-          use-github-cache: true
+      - name: Install Lean and restore Mathlib cache
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan default leanprover/lean4:v4.33.1
+          cd q21735
+          lake update
+          lake exe cache get
       - name: Compile standalone file
         id: compile
         continue-on-error: true
         shell: bash
         run: |
+          export PATH="$HOME/.elan/bin:$PATH"
           cd q21735
           set +e
           /usr/bin/time -f 'WALL %e\nRSS %M' -o timing.txt timeout 600s lake env lean Main.lean > lean.log 2>&1
