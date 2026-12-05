@@ -30,6 +30,13 @@ jobs:
           ref: q21735-ci
       - name: Build pinned combined source
         run: python3 q21735/repair.py
+      - name: Upload generated fixed draft
+        uses: actions/upload-artifact@v4
+        with:
+          name: q21735-fixed-draft
+          path: q21735/T20-append-fixed.lean
+          if-no-files-found: error
+          retention-days: 1
       - name: Restore Lean and Mathlib package cache
         uses: actions/cache@v4
         with:
