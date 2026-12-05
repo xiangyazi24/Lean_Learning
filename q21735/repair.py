@@ -16,12 +16,12 @@ from patch9 import apply as apply9
 BASE_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ec5d6e09/comms/outbox/refs/MCYCLE-Child19-checked.lean"
-    "?token=ACAMU3A7VJ7O5WS3XVYC4DDLCNQVNAA"
+    "?token=ACAMU3EGXENHCMOSIJERVO3LCNRBFAA"
 )
 DRAFT_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ce50fd1e/comms/outbox/refs/t20/T20-append-draft.lean"
-    "?token=ACAMU3FGOPHYQSL4CXBXHYLLCNQ2VAA"
+    "?token=ACAMU3AA5UTSTIJHJFV423TLCNRBTAA"
 )
 
 
