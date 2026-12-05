@@ -75,12 +75,12 @@ lemma t20_length14_e_bound (e : ℕ)
     old0 = r'''  have harg0 :
       (108 : ℝ) + ((0 : ℝ) + 17200) * 22 < (D.p : ℝ) :=
     hclosed0.trans_le hpR
-  have h := S.rank_gt 0 (by decide) 22 17200 hcap0 harg0'''
+  have h0 := S.rank_gt 0 (by decide) 22 17200 hcap0 harg0'''
     new0 = r'''  have harg0 :
       (108 : ℝ) + (((0 : ℕ) : ℝ) + 17200) * 22 < (D.p : ℝ) := by
     norm_num
     exact hclosed0.trans_le hpR
-  have h := S.rank_gt 0 (by decide) 22 17200 hcap0 harg0'''
+  have h0 := S.rank_gt 0 (by decide) 22 17200 hcap0 harg0'''
     if draft.count(old0) != 1:
         raise RuntimeError("large_budget harg0 replacement did not match")
     draft = draft.replace(old0, new0)
