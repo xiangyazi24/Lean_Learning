@@ -1,0 +1,63 @@
+name: Q21735 Lean repair checker
+
+on:
+  push:
+    branches: [q21735-ci]
+    paths:
+      - 'q21735/repair.py'
+      - 'q21735/lean-toolchain'
+      - 'q21735/lakefile.lean'
+      - '.github/workflows/q21735-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: q21735-ci
+      - name: Build pinned combined source
+        run: python3 q21735/repair.py
+      - name: Set up Lean and Mathlib
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: q21735
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: true
+      - name: Compile standalone file
+        id: compile
+        continue-on-error: true
+        shell: bash
+        run: |
+          cd q21735
+          set +e
+          /usr/bin/time -f 'WALL %e\nRSS %M' -o timing.txt timeout 600s lake env lean Main.lean > lean.log 2>&1
+          status=$?
+          echo "$status" > status.txt
+          cat timing.txt || true
+          tail -n 200 lean.log || true
+          exit "$status"
+      - name: Record generated source and logs
+        if: always()
+        shell: bash
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add q21735/T20-append-fixed.lean q21735/Main.lean q21735/lean.log q21735/timing.txt q21735/status.txt || true
+          git commit -m 'Q21735: record Lean repair check' || true
+          git push origin HEAD:q21735-ci || true
+      - name: Enforce compile success
+        if: always()
+        shell: bash
+        run: test "$(cat q21735/status.txt)" = 0
