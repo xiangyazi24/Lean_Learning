@@ -7,16 +7,17 @@ from patch1 import apply as apply1
 from patch2 import apply as apply2
 from patch3 import apply as apply3
 from patch4 import apply as apply4
+from patch5 import apply as apply5
 
 BASE_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ec5d6e09/comms/outbox/refs/MCYCLE-Child19-checked.lean"
-    "?token=ACAMU3B7ZBEGARATYOIBDOLLCNO5HAA"
+    "?token=ACAMU3FOPRS46QTBEORTSJ3LCNPX3AA"
 )
 DRAFT_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ce50fd1e/comms/outbox/refs/t20/T20-append-draft.lean"
-    "?token=ACAMU3G3MLDRXIKU3VLE4PLLCNO5RAA"
+    "?token=ACAMU3GUNQYNDN7SL4QWMGLLCNPYFAA"
 )
 
 
@@ -27,7 +28,7 @@ def fetch(url: str) -> str:
 
 base = fetch(BASE_URL)
 draft = fetch(DRAFT_URL)
-for apply_patch in (apply1, apply2, apply3, apply4):
+for apply_patch in (apply1, apply2, apply3, apply4, apply5):
     draft = apply_patch(draft)
 
 root = Path(__file__).resolve().parent
