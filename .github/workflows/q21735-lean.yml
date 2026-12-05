@@ -16,7 +16,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 15
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -43,8 +43,10 @@ jobs:
           elan toolchain install leanprover/lean4:v4.33.1
           elan default leanprover/lean4:v4.33.1
           cd q21735
-          lake update
-          lake exe cache get
+          if [ ! -d .lake/packages/mathlib ]; then
+            lake update
+            lake exe cache get
+          fi
       - name: Compile standalone file
         id: compile
         continue-on-error: true
@@ -53,7 +55,8 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           cd q21735
           set +e
-          /usr/bin/time -f 'WALL %e\nRSS %M' -o timing.txt timeout 600s lake env lean Main.lean > lean.log 2>&1
+          /usr/bin/time -f 'WALL %e\nRSS %M' -o timing.txt timeout 210s \
+            lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=500 Main.lean > lean.log 2>&1
           status=$?
           echo "$status" > status.txt
           python3 - <<'PY'
@@ -61,15 +64,20 @@ jobs:
           from pathlib import Path
           lines = Path('lean.log').read_text(errors='replace').splitlines()
           kept = []
+          capture = 0
           for line in lines:
               if re.match(r'^Main\.lean:[0-9]+:[0-9]+: (error(?:\([^)]*\))?|warning):', line):
                   kept.append(line)
-              elif line.startswith('warning: exponent '):
+                  capture = 8
+              elif line.startswith('warning: exponent ') or '[profiler]' in line:
                   kept.append(line)
+              elif capture > 0:
+                  kept.append(line)
+                  capture -= 1
           Path('summary.txt').write_text('\n'.join(kept) + ('\n' if kept else ''))
           PY
           cat timing.txt || true
-          cat summary.txt || true
+          tail -n 300 summary.txt || true
           exit "$status"
       - name: Record source-free result
         if: always()
