@@ -1,0 +1,101 @@
+Main.lean:3625:6: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Main.lean:3745:21: warning: This simp argument is unused:
+  Nat.mul_mod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.add_mod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Main.lean:4467:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[Elab.async] [9.561069] 💥️ elaborating proof of CycleMinima.t20_last_low_length_14
+  [Elab.definition.value] [9.559931] 💥️ CycleMinima.t20_last_low_length_14
+    [Elab.step] [9.559321] 💥️ 
+          have hsmall := t20_row_congr 14 e a z m c 22 hEq hZ (by omega)
+Main.lean:4726:6: error: (kernel) unknown constant 'CycleMinima.t20_last_low_length_14'
+Main.lean:4852:10: error: No goals to be solved
+Main.lean:4898:13: error: Application type mismatch: The argument
+  1
+has type
+  ℝ
+but is expected to have type
+  Graph ?m.165 ?m.166
+in the application
+  Graph.IsSpanningSubgraph 1
+Main.lean:4898:20: error(lean.unknownIdentifier): Unknown constant `Graph.e`
+
+Note: Inferred this name from the expected resulting type of `.e`:
+  Graph ?m.165 ?m.166
+Main.lean:4885:24: error: unsolved goals
+r s q : Run19Row
+hr : Run19Good r
+hs : Run19Good s
+hq : Run19Good q
+hlink : r.z = s.n
+hlink' : s.z = q.n
+hZ : 639 / 20 < logHeight s.n
+hW : 483 / 10 < logHeight q.n
+Main.lean:5123:51: error: `simp` made no progress
+[Elab.async] [0.625229] ✅️ elaborating proof of CycleMinima.Run20Rank.third
+  [Elab.definition.value] [0.614905] ✅️ CycleMinima.Run20Rank.third
+    [Elab.step] [0.612598] ✅️ 
+          have hpR : (190537 : ℝ) ≤ D.p := by exact_mod_cast hp
+          have hcap : geomCapacity growthRatio (20 - 2) ≤ (6810 : ℝ) := by norm_num [geomCapacity, growthRatio]
+          have hclosed : (108 : ℝ) + ((2 : ℝ) + 6810) * (559 / 20 : ℝ) < 190537 := by norm_num
+          have harg : (108 : ℝ) + ((2 : ℝ) + 6810) * (559 / 20 : ℝ) < (D.p : ℝ) := hclosed.trans_le hpR
+          have h := S.rank_gt 2 (by decide) (559 / 20) 6810 hcap harg
+Main.lean:5243:31: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Main.lean:5243:31: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Main.lean:5320:30: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Main.lean:5320:30: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Main.lean:5379:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Main.lean:5458:59: error: linarith failed to find a contradiction
+D : Run20Data
+S : Run20Rank D
+hp : 381074 ≤ D.p
+hpR : 381074 ≤ ↑D.p
+a✝ : D.p ≤ 378508
+⊢ False
+failed
+Main.lean:5460:59: error: linarith failed to find a contradiction
+D : Run20Data
+S : Run20Rank D
+hp : 381074 ≤ D.p
+hpR : 381074 ≤ ↑D.p
+h0 : 22 < D.v (S.idx 0)
+a✝ : D.p ≤ 374142
+⊢ False
+failed
+Main.lean:5470:2: error: `simp` made no progress
+[Elab.async] [1.168989] ✅️ elaborating proof of CycleMinima.Run20Rank.large_budget
+  [Elab.definition.value] [1.165430] ❌️ CycleMinima.Run20Rank.large_budget
+    [Elab.step] [1.164484] 💥️ 
+          have hpR : (381074 : ℝ) ≤ D.p := by exact_mod_cast hp
+          have h0 :=
+            S.rank_gt 0 (by decide) 22 17200 (by norm_num [geomCapacity, growthRatio])
+              (by norm_num; linarith only [hpR])
+          have h1 :=
+Main.lean:5638:2: error: linarith failed to find a contradiction
+D : Run20Data
+hp : 190537 ≤ D.p
+i a : ℕ
+h1 : 2 ≤ a
+h2 : a ≤ 18
+hi : (D.row i).n + 1 < 4000000000
+hj : (D.row (i + a)).n + 1 < 4000000000
+hu : D.u i < 639 / 20

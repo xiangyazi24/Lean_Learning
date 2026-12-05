@@ -1,0 +1,3 @@
+Command exited with non-zero status 124
+WALL 210.02
+RSS 846844
