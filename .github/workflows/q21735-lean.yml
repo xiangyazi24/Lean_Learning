@@ -7,6 +7,7 @@ on:
       - 'q21735/repair.py'
       - 'q21735/lean-toolchain'
       - 'q21735/lakefile.lean'
+      - '.github/workflows/q21735-lean.yml'
   workflow_dispatch:
 
 permissions:
@@ -44,17 +45,29 @@ jobs:
           /usr/bin/time -f 'WALL %e\nRSS %M' -o timing.txt timeout 600s lake env lean Main.lean > lean.log 2>&1
           status=$?
           echo "$status" > status.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path('lean.log').read_text(errors='replace').splitlines()
+          kept = []
+          for line in lines:
+              if re.match(r'^Main\.lean:[0-9]+:[0-9]+: (error|warning):', line):
+                  kept.append(line)
+              elif line.startswith('warning: exponent '):
+                  kept.append(line)
+          Path('summary.txt').write_text('\n'.join(kept) + ('\n' if kept else ''))
+          PY
           cat timing.txt || true
-          tail -n 200 lean.log || true
+          cat summary.txt || true
           exit "$status"
-      - name: Record generated source and logs
+      - name: Record source-free result
         if: always()
         shell: bash
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add q21735/T20-append-fixed.lean q21735/Main.lean q21735/lean.log q21735/timing.txt q21735/status.txt || true
-          git commit -m 'Q21735: record Lean repair check' || true
+          git add q21735/summary.txt q21735/timing.txt q21735/status.txt || true
+          git commit -m 'Q21735: record source-free Lean check' || true
           git push origin HEAD:q21735-ci || true
       - name: Enforce compile success
         if: always()
