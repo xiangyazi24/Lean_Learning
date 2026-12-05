@@ -3,6 +3,11 @@ from __future__ import annotations
 from pathlib import Path
 from urllib.request import urlopen
 
+from patch1 import apply as apply1
+from patch2 import apply as apply2
+from patch3 import apply as apply3
+from patch4 import apply as apply4
+
 BASE_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ec5d6e09/comms/outbox/refs/MCYCLE-Child19-checked.lean"
@@ -13,12 +18,6 @@ DRAFT_URL = (
     "ce50fd1e/comms/outbox/refs/t20/T20-append-draft.lean"
     "?token=ACAMU3CAQSHK5ZXKFJI7FVTLCNNP7AA"
 )
-PATCH_URLS = [
-    "https://raw.githubusercontent.com/xiangyazi24/ask-gpt-git/scratch/q21735/patch.py?token=ACAMU3D364JBECVPPD7XACLLCNNM7AA",
-    "https://raw.githubusercontent.com/xiangyazi24/ask-gpt-git/scratch/q21735/patch2.py?token=ACAMU3EVY5ZQZFEQ7RHHNJLLCNNM7AA",
-    "https://raw.githubusercontent.com/xiangyazi24/ask-gpt-git/scratch/q21735/patch3.py?token=ACAMU3GB3AKX7UVDL7WJEC3LCNNM7AA",
-    "https://raw.githubusercontent.com/xiangyazi24/ask-gpt-git/scratch/q21735/patch4.py?token=ACAMU3DT7DLQXULOO5LGVXDLCNNM7AA",
-]
 
 
 def fetch(url: str) -> str:
@@ -28,10 +27,8 @@ def fetch(url: str) -> str:
 
 base = fetch(BASE_URL)
 draft = fetch(DRAFT_URL)
-for index, patch_url in enumerate(PATCH_URLS, start=1):
-    patch_scope: dict[str, object] = {}
-    exec(compile(fetch(patch_url), f"q21735-private-patch-{index}", "exec"), patch_scope)
-    draft = patch_scope["apply"](draft)  # type: ignore[operator]
+for apply_patch in (apply1, apply2, apply3, apply4):
+    draft = apply_patch(draft)
 
 root = Path(__file__).resolve().parent
 (root / "T20-append-fixed.lean").write_text(draft, encoding="utf-8")
