@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   check:
@@ -59,47 +59,9 @@ jobs:
             lake exe cache get
           fi
       - name: Compile standalone file
-        id: compile
-        continue-on-error: true
         shell: bash
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           cd q21735
-          set +e
-          /usr/bin/time -f 'WALL %e\nRSS %M' -o timing.txt timeout 180s \
-            lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=500 Main.lean > lean.log 2>&1
-          status=$?
-          echo "$status" > status.txt
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          lines = Path('lean.log').read_text(errors='replace').splitlines()
-          kept = []
-          capture = 0
-          for line in lines:
-              if re.match(r'^Main\.lean:[0-9]+:[0-9]+: (error(?:\([^)]*\))?|warning):', line):
-                  kept.append(line)
-                  capture = 10
-              elif line.startswith('warning: exponent ') or '[profiler]' in line:
-                  kept.append(line)
-              elif capture > 0:
-                  kept.append(line)
-                  capture -= 1
-          Path('summary.txt').write_text('\n'.join(kept) + ('\n' if kept else ''))
-          PY
-          cat timing.txt || true
-          tail -n 400 summary.txt || true
-          exit "$status"
-      - name: Record source-free result
-        if: always()
-        shell: bash
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add q21735/summary.txt q21735/timing.txt q21735/status.txt || true
-          git commit -m 'Q21735: record source-free Lean check' || true
-          git push origin HEAD:q21735-ci || true
-      - name: Enforce compile success
-        if: always()
-        shell: bash
-        run: test "$(cat q21735/status.txt)" = 0
+          /usr/bin/time -f 'WALL %e\nRSS %M' timeout 180s \
+            lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=500 Main.lean
