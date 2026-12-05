@@ -6,12 +6,17 @@ from urllib.request import urlopen
 BASE_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ec5d6e09/comms/outbox/refs/MCYCLE-Child19-checked.lean"
-    "?token=ACAMU3C6SCIUOZ2U6CW7RBLLCNLZHAA"
+    "?token=ACAMU3FT4ZBIAZS4THWY4QDLCNMQJAA"
 )
 DRAFT_URL = (
     "https://raw.githubusercontent.com/xiangyazi24/collatz-frontier/"
     "ce50fd1e/comms/outbox/refs/t20/T20-append-draft.lean"
-    "?token=ACAMU3CKLN3RSA5KEPUZHF3LCNLZLAA"
+    "?token=ACAMU3AUPEPQK7L5WTU3HR3LCNMRDAA"
+)
+PATCH_URL = (
+    "https://raw.githubusercontent.com/xiangyazi24/ask-gpt-git/"
+    "scratch/q21735/patch.py"
+    "?token=ACAMU3HCPP2GULYGD5XQZ73LCNMPJAA"
 )
 
 
@@ -22,14 +27,9 @@ def fetch(url: str) -> str:
 
 base = fetch(BASE_URL)
 draft = fetch(DRAFT_URL)
-
-replacements: list[tuple[str, str]] = []
-
-for old, new in replacements:
-    count = draft.count(old)
-    if count != 1:
-        raise RuntimeError(f"replacement matched {count} times, expected 1:\n{old[:200]}")
-    draft = draft.replace(old, new)
+patch_scope: dict[str, object] = {}
+exec(compile(fetch(PATCH_URL), "q21735-private-patch", "exec"), patch_scope)
+draft = patch_scope["apply"](draft)  # type: ignore[operator]
 
 root = Path(__file__).resolve().parent
 (root / "T20-append-fixed.lean").write_text(draft, encoding="utf-8")
